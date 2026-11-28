@@ -16,10 +16,11 @@ const platformIcons = {
 function SocialProfile() {
   return (
     <main className="social-page">
-      <div className="ocean-scene" style={{ backgroundImage: `url(${oceanBackground})` }} aria-hidden="true">
+      <div className="ocean-scene" aria-hidden="true">
+        <div className="ocean-art" style={{ backgroundImage: `url(${oceanBackground})` }} />
         <div className="sky-whale-run sky-whale-primary"><img className="sky-whale" src={whale} alt="" /></div>
         <div className="sky-whale-run sky-whale-secondary"><img className="sky-whale" src={whale} alt="" /></div>
-        <div className="ocean-current" />
+        <div className="ocean-current"><span className="sea-wave sea-wave-back" /><span className="sea-wave sea-wave-front" /></div>
       </div>
       <StarfieldBackground />
       <section className="social-card" aria-labelledby="social-title">
