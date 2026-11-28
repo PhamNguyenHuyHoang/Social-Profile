@@ -26,7 +26,7 @@
   background-color: #03132d;
   background-position: center;
   background-size: cover;
-  animation: scenePan 38s ease-in-out infinite alternate;
+  animation: scenePan 26s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -48,7 +48,7 @@
     radial-gradient(ellipse 37% 25% at 51% 95%, rgba(87, 205, 255, .12), transparent 78%);
   filter: blur(18px);
   opacity: .82;
-  animation: cloudDrift 18s ease-in-out infinite alternate;
+  animation: cloudDrift 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 
@@ -76,14 +76,14 @@
 }
 
 .sea-wave-back {
-  animation: waveFlow 10s ease-in-out infinite alternate;
+  animation: waveFlow 8s ease-in-out infinite alternate;
 }
 
 .sea-wave-front {
   top: 31%;
   opacity: .58;
   background: repeating-linear-gradient(173deg, transparent 0 22px, rgba(54, 187, 255, .2) 23px, transparent 25px 45px);
-  animation: waveFlowReverse 7.5s ease-in-out infinite alternate;
+  animation: waveFlowReverse 6s ease-in-out infinite alternate;
 }
 
 .sky-whale-run {
@@ -106,7 +106,7 @@
 .sky-whale-primary {
   top: 22%;
   left: 4%;
-  animation: whaleGlide 25s ease-in-out infinite;
+  animation: whaleGlide 19s ease-in-out infinite;
 }
 
 .sky-whale-secondary {
@@ -114,7 +114,7 @@
   right: 9%;
   width: clamp(125px, 16vw, 250px);
   opacity: .7;
-  animation: whaleDrift 22s ease-in-out infinite;
+  animation: whaleDrift 18s ease-in-out infinite;
 }
 
 .sky-whale-secondary .sky-whale {
@@ -280,12 +280,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .social-card { animation-duration: .2s; }
-  .ocean-art { animation-duration: 90s; }
-  .sky-whale-primary { animation-duration: 55s; }
-  .sky-whale-secondary { animation-duration: 48s; }
-  .sky-whale { animation-duration: 14s; }
-  .ocean-scene::before { animation-duration: 50s; }
-  .sea-wave-back { animation-duration: 28s; }
-  .sea-wave-front { animation-duration: 22s; }
-  .social-link { transition-duration: .4s; }
+  .ocean-art { animation-duration: 34s; }
+  .sky-whale-primary { animation-duration: 24s; }
+  .sky-whale-secondary { animation-duration: 23s; }
+  .sky-whale { animation-duration: 8s; }
+  .ocean-scene::before { animation-duration: 20s; }
+  .sea-wave-back { animation-duration: 11s; }
+  .sea-wave-front { animation-duration: 9s; }
+  .social-link { transition-duration: .22s; }
 }
