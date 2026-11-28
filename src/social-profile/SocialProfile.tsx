@@ -1,9 +1,7 @@
 import { Music2 } from 'lucide-react';
 import avatar from './assets/huy-hoang-avatar.png';
-import whale from './assets/blue-whale.png';
-import oceanBackground from './assets/whale-night-ocean.png';
 import { socialLinks } from './links';
-import StarfieldBackground from './StarfieldBackground';
+import AnimatedOceanBackground from './AnimatedOceanBackground';
 import './social-profile.css';
 
 const platformIcons = {
@@ -16,13 +14,7 @@ const platformIcons = {
 function SocialProfile() {
   return (
     <main className="social-page">
-      <div className="ocean-scene" aria-hidden="true">
-        <div className="ocean-art" style={{ backgroundImage: `url(${oceanBackground})` }} />
-        <div className="sky-whale-run sky-whale-primary"><img className="sky-whale" src={whale} alt="" /></div>
-        <div className="sky-whale-run sky-whale-secondary"><img className="sky-whale" src={whale} alt="" /></div>
-        <div className="ocean-current"><span className="sea-wave sea-wave-back" /><span className="sea-wave sea-wave-front" /></div>
-      </div>
-      <StarfieldBackground />
+      <AnimatedOceanBackground />
       <section className="social-card" aria-labelledby="social-title">
         <div className="social-avatar-frame">
           <img src={avatar} alt="Ảnh đại diện của Huy Hoàng" />
