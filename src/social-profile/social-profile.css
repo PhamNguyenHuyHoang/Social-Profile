@@ -7,26 +7,63 @@
   overflow: hidden;
   padding: 24px 20px;
   color: #f7f8fb;
-  background:
-    radial-gradient(ellipse at 12% 12%, rgba(17, 91, 182, .62), transparent 42%),
-    radial-gradient(ellipse at 88% 82%, rgba(12, 72, 157, .52), transparent 43%),
-    radial-gradient(ellipse at 51% 49%, rgba(2, 32, 73, .5), transparent 49%),
-    linear-gradient(145deg, #071831 0%, #020916 52%, #06152c 100%);
+  background: #03132d;
   font-family: 'Space Grotesk', sans-serif;
 }
 
-.social-page::before {
+.ocean-scene {
   position: absolute;
   z-index: 0;
-  inset: -10%;
-  content: '';
+  inset: 0;
+  overflow: hidden;
+  background-color: #03132d;
+  background-position: center;
+  background-size: cover;
   pointer-events: none;
-  opacity: .45;
-  background:
-    radial-gradient(ellipse at 13% 15%, rgba(55, 143, 255, .27), transparent 34%),
-    radial-gradient(ellipse at 85% 82%, rgba(35, 119, 235, .2), transparent 35%);
-  animation: blueNebula 25s ease-in-out infinite alternate;
-  will-change: transform, opacity;
+}
+
+.ocean-scene::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  background: radial-gradient(ellipse at center, rgba(1, 10, 26, .04) 10%, rgba(1, 9, 24, .2) 100%);
+}
+
+.sky-whale-run {
+  position: absolute;
+  z-index: 1;
+  width: clamp(210px, 25vw, 410px);
+  will-change: translate;
+}
+
+.sky-whale {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0 15px rgba(73, 174, 255, .26));
+  opacity: .92;
+  animation: whaleBob 5.8s ease-in-out infinite;
+  will-change: translate;
+}
+
+.sky-whale-primary {
+  top: 22%;
+  left: 4%;
+  animation: whaleGlide 23s ease-in-out infinite alternate;
+}
+
+.sky-whale-secondary {
+  top: 43%;
+  right: 9%;
+  width: clamp(125px, 16vw, 250px);
+  opacity: .7;
+  animation: whaleDrift 19s ease-in-out infinite alternate;
+}
+
+.sky-whale-secondary .sky-whale {
+  transform: scaleX(-1) rotate(-27deg);
+  animation-duration: 7.2s;
+  animation-direction: reverse;
 }
 
 .starfield-canvas {
@@ -134,19 +171,32 @@
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-@keyframes blueNebula {
-  from { opacity: .28; transform: scale(.96) translate3d(-.5%, .5%, 0); }
-  to { opacity: .5; transform: scale(1.04) translate3d(.5%, -.5%, 0); }
+@keyframes whaleGlide {
+  from { translate: 0 0; }
+  to { translate: min(38vw, 520px) -4vh; }
+}
+
+@keyframes whaleBob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -18px; }
+}
+
+@keyframes whaleDrift {
+  from { translate: 0 0; }
+  to { translate: max(-32vw, -440px) 5vh; }
 }
 
 @media (max-width: 480px) {
+  .ocean-scene { background-position: 50% center; }
+  .sky-whale-primary { top: 19%; left: -6%; width: clamp(190px, 61vw, 280px); }
+  .sky-whale-secondary { top: 42%; right: -15%; width: clamp(130px, 39vw, 185px); }
   .social-card { padding: 27px 19px 24px; border-radius: 19px; }
   .social-avatar-frame { width: 124px; height: 124px; }
   .social-link { width: 50px; height: 50px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-page::before,
   .social-card { animation: none; }
+  .sky-whale-run, .sky-whale { animation: none; }
   .social-link { transition: none; }
 }
