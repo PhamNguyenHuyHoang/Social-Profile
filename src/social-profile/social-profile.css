@@ -29,6 +29,39 @@
   background: radial-gradient(ellipse at center, rgba(1, 10, 26, .04) 10%, rgba(1, 9, 24, .2) 100%);
 }
 
+.ocean-scene::before {
+  position: absolute;
+  z-index: 1;
+  inset: 30% -8% 20%;
+  content: '';
+  background:
+    radial-gradient(ellipse 27% 38% at 6% 52%, rgba(79, 187, 255, .22), transparent 76%),
+    radial-gradient(ellipse 30% 42% at 94% 50%, rgba(79, 187, 255, .2), transparent 76%),
+    radial-gradient(ellipse 37% 25% at 51% 95%, rgba(87, 205, 255, .12), transparent 78%);
+  filter: blur(18px);
+  opacity: .82;
+  animation: cloudDrift 34s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.ocean-current {
+  position: absolute;
+  z-index: 1;
+  right: -10%;
+  bottom: 0;
+  left: -10%;
+  height: 22%;
+  background:
+    repeating-linear-gradient(176deg, transparent 0 15px, rgba(73, 220, 255, .13) 16px, transparent 18px 34px),
+    linear-gradient(90deg, transparent, rgba(78, 221, 255, .14) 48%, transparent 80%);
+  background-size: 290px 100%, 100% 100%;
+  mask-image: linear-gradient(transparent, #000 28%, rgba(0,0,0,.58) 78%, transparent);
+  mix-blend-mode: screen;
+  opacity: .46;
+  animation: oceanDrift 22s linear infinite;
+  will-change: background-position;
+}
+
 .sky-whale-run {
   position: absolute;
   z-index: 1;
@@ -49,7 +82,7 @@
 .sky-whale-primary {
   top: 22%;
   left: 4%;
-  animation: whaleGlide 23s ease-in-out infinite alternate;
+  animation: whaleGlide 19s ease-in-out infinite alternate;
 }
 
 .sky-whale-secondary {
@@ -172,8 +205,10 @@
 }
 
 @keyframes whaleGlide {
-  from { translate: 0 0; }
-  to { translate: min(38vw, 520px) -4vh; }
+  0%, 100% { translate: 0 0; }
+  28% { translate: min(13vw, 190px) -2vh; }
+  58% { translate: min(27vw, 390px) 3vh; }
+  82% { translate: min(35vw, 500px) -1vh; }
 }
 
 @keyframes whaleBob {
@@ -182,8 +217,20 @@
 }
 
 @keyframes whaleDrift {
-  from { translate: 0 0; }
-  to { translate: max(-32vw, -440px) 5vh; }
+  0%, 100% { translate: 0 0; }
+  35% { translate: max(-14vw, -190px) 3vh; }
+  68% { translate: max(-30vw, -420px) -2vh; }
+  86% { translate: max(-22vw, -300px) -4vh; }
+}
+
+@keyframes cloudDrift {
+  from { transform: translate3d(-.8%, .5%, 0) scale(1); }
+  to { transform: translate3d(.8%, -1%, 0) scale(1.035); }
+}
+
+@keyframes oceanDrift {
+  from { background-position: 0 0, 0 0; }
+  to { background-position: 290px 0, 0 0; }
 }
 
 @media (max-width: 480px) {
@@ -197,6 +244,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .social-card { animation: none; }
-  .sky-whale-run, .sky-whale { animation: none; }
+  .sky-whale-run, .sky-whale, .ocean-scene::before, .ocean-current { animation: none; }
   .social-link { transition: none; }
 }

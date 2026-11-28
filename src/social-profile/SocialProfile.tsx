@@ -19,6 +19,7 @@ function SocialProfile() {
       <div className="ocean-scene" style={{ backgroundImage: `url(${oceanBackground})` }} aria-hidden="true">
         <div className="sky-whale-run sky-whale-primary"><img className="sky-whale" src={whale} alt="" /></div>
         <div className="sky-whale-run sky-whale-secondary"><img className="sky-whale" src={whale} alt="" /></div>
+        <div className="ocean-current" />
       </div>
       <StarfieldBackground />
       <section className="social-card" aria-labelledby="social-title">

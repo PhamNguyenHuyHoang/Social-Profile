@@ -46,7 +46,7 @@ function StarfieldBackground() {
       const amount = Math.min(250, Math.max(110, Math.round(width * height / 7500)));
       stars = Array.from({ length: amount }, () => ({
         x: Math.random() * width,
-        y: Math.random() * height,
+        y: Math.random() < .96 ? Math.random() * height * .78 : random(height * .8, height),
         vx: random(-5, 5) * motionScale,
         vy: random(-10, -2) * motionScale,
         size: random(1.6, 3.1),
@@ -68,8 +68,10 @@ function StarfieldBackground() {
       if (!isFirstMove && distance < 1.5) return;
 
       const direction = Math.atan2(dy, dx);
-      const burstLimit = prefersReducedMotion ? 5 : 18;
-      const burst = Math.min(burstLimit, Math.max(prefersReducedMotion ? 3 : 10, Math.round(distance / 2.2)));
+      const overWater = event.clientY > height * .78;
+      const minimumBurst = overWater ? 2 : prefersReducedMotion ? 3 : 10;
+      const burstLimit = overWater ? 5 : prefersReducedMotion ? 5 : 18;
+      const burst = Math.min(burstLimit, Math.max(minimumBurst, Math.round(distance / (overWater ? 5 : 2.2))));
       lastPointerBurst = now;
       for (let index = 0; index < burst; index += 1) {
         const angle = direction + Math.PI + random(-1.55, 1.55);
@@ -79,7 +81,7 @@ function StarfieldBackground() {
           y: event.clientY + random(-8, 8),
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: random(1.25, 2.15),
+          size: overWater ? random(.8, 1.5) : random(1.25, 2.15),
           phase: random(0, Math.PI * 2),
           twinkle: random(1.2, 2.4),
           life: random(.85, 1.3),
@@ -140,7 +142,7 @@ function StarfieldBackground() {
         } else {
           if (star.x < -8) star.x = width + 8;
           if (star.x > width + 8) star.x = -8;
-          if (star.y < -8) star.y = height + 8;
+          if (star.y < -8) star.y = height * .78;
         }
 
         star.x += star.vx * delta;
