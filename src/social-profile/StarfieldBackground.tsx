@@ -32,6 +32,7 @@ function StarfieldBackground() {
     let previousPointer: { x: number; y: number; time: number } | null = null;
     let disposed = false;
     let stars: Star[] = [];
+    const motionScale = prefersReducedMotion ? 0.35 : 1;
 
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1 : 1.15);
@@ -42,20 +43,20 @@ function StarfieldBackground() {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      const amount = Math.min(150, Math.max(70, Math.round(width * height / 8500)));
+      const amount = Math.min(320, Math.max(140, Math.round(width * height / 5400)));
       stars = Array.from({ length: amount }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: random(-5, 5),
-        vy: random(-10, -2),
-        size: random(1.1, 2.6),
+        vx: random(-5, 5) * motionScale,
+        vy: random(-10, -2) * motionScale,
+        size: random(1.6, 3.1),
         phase: random(0, Math.PI * 2),
         twinkle: random(.7, 1.7),
       }));
     };
 
     const spawnCursorStars = (event: PointerEvent) => {
-      if (prefersReducedMotion || event.pointerType === 'touch') return;
+      if (event.pointerType === 'touch') return;
       const now = performance.now();
       const previous = previousPointer;
       previousPointer = { x: event.clientX, y: event.clientY, time: now };
@@ -67,17 +68,18 @@ function StarfieldBackground() {
       if (distance < 2) return;
 
       const direction = Math.atan2(dy, dx);
-      const burst = Math.min(7, Math.max(4, Math.round(distance / 8)));
+      const burstLimit = prefersReducedMotion ? 4 : 9;
+      const burst = Math.min(burstLimit, Math.max(3, Math.round(distance / 8)));
       lastPointerBurst = now;
       for (let index = 0; index < burst; index += 1) {
         const angle = direction + Math.PI + random(-1.25, 1.25);
-        const speed = random(28, 90);
+        const speed = random(38, 100) * motionScale;
         stars.push({
           x: event.clientX + random(-5, 5),
           y: event.clientY + random(-5, 5),
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: random(1.8, 3.7),
+          size: random(2.4, 4.2),
           phase: random(0, Math.PI * 2),
           twinkle: random(1.2, 2.4),
           life: random(.8, 1.45),
@@ -85,13 +87,15 @@ function StarfieldBackground() {
         });
       }
 
-      if (stars.length > 260) stars.splice(0, stars.length - 260);
+      if (stars.length > 420) stars.splice(0, stars.length - 420);
     };
 
     const drawStar = (star: Star, alpha: number) => {
       const size = star.size * 2.4;
       ctx.globalAlpha = alpha;
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = star.size > 2.35 ? '#ffffff' : '#c5e4ff';
+      ctx.shadowColor = '#a9d5ff';
+      ctx.shadowBlur = star.size > 2.35 ? 5 : 1.5;
       ctx.beginPath();
       ctx.moveTo(star.x, star.y - size);
       ctx.lineTo(star.x + size * .22, star.y - size * .22);
@@ -103,14 +107,15 @@ function StarfieldBackground() {
       ctx.lineTo(star.x - size * .22, star.y - size * .22);
       ctx.closePath();
       ctx.fill();
+      ctx.shadowBlur = 0;
     };
 
     const schedule = () => {
-      if (prefersReducedMotion || disposed || document.hidden || frame || timer !== null) return;
+      if (disposed || document.hidden || frame || timer !== null) return;
       timer = window.setTimeout(() => {
         timer = null;
         frame = window.requestAnimationFrame(draw);
-      }, 40);
+      }, prefersReducedMotion ? 100 : 40);
     };
 
     const draw = (now: number) => {

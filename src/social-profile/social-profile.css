@@ -31,7 +31,7 @@
 
 .starfield-canvas {
   position: fixed;
-  z-index: 1;
+  z-index: 2;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -40,7 +40,7 @@
 
 .social-card {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   width: min(100%, 370px);
   padding: 30px 28px 27px;
   overflow: hidden;
