@@ -1,8 +1,6 @@
-import { useRef } from 'react';
 import { Music2 } from 'lucide-react';
 import avatar from '../../social-profile/assets/huy-hoang-avatar.png';
-import ElectricBackground from './ElectricBackground';
-import LightningCanvas, { type LightningTrigger } from './LightningCanvas';
+import StarfieldBackground from './StarfieldBackground';
 import './social-profile.css';
 
 const socialLinks = [
@@ -13,21 +11,9 @@ const socialLinks = [
 ];
 
 function SocialProfile() {
-  const triggerId = useRef(0);
-
-  const strike = (x: number, y: number, kind: LightningTrigger['kind']) => {
-    triggerId.current += 1;
-    window.dispatchEvent(new CustomEvent<LightningTrigger>('profile-lightning', {
-      detail: { x, y, kind, id: triggerId.current },
-    }));
-  };
-
   return (
-    <main className="social-page" onPointerDown={(event) => strike(event.clientX, event.clientY, 'click')}>
-      <div className="social-grain" aria-hidden="true" />
-      <div className="synth-background" aria-hidden="true" />
-      <ElectricBackground />
-      <LightningCanvas />
+    <main className="social-page">
+      <StarfieldBackground />
 
       <section className="social-card" aria-labelledby="social-title">
         <div className="social-avatar-frame">
