@@ -1,5 +1,5 @@
 import { ArrowUpRight, Music2 } from 'lucide-react';
-import avatar from '../../social-profile/assets/huy-hoang-avatar.png';
+import avatar from './assets/huy-hoang-avatar.png';
 import { socialLinks } from './links';
 import './social-profile.css';
 
