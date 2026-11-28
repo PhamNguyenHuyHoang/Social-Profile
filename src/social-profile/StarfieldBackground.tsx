@@ -56,38 +56,38 @@ function StarfieldBackground() {
     };
 
     const spawnCursorStars = (event: PointerEvent) => {
-      if (event.pointerType === 'touch') return;
       const now = performance.now();
       const previous = previousPointer;
       previousPointer = { x: event.clientX, y: event.clientY, time: now };
-      if (!previous || now - previous.time > 180 || now - lastPointerBurst < 42) return;
+      if (now - lastPointerBurst < (prefersReducedMotion ? 80 : 24)) return;
 
-      const dx = event.clientX - previous.x;
-      const dy = event.clientY - previous.y;
+      const isFirstMove = !previous || now - previous.time > 180;
+      const dx = isFirstMove ? random(-1, 1) : event.clientX - previous.x;
+      const dy = isFirstMove ? random(-1, 1) : event.clientY - previous.y;
       const distance = Math.hypot(dx, dy);
-      if (distance < 2) return;
+      if (!isFirstMove && distance < 1.5) return;
 
       const direction = Math.atan2(dy, dx);
-      const burstLimit = prefersReducedMotion ? 4 : 9;
-      const burst = Math.min(burstLimit, Math.max(3, Math.round(distance / 8)));
+      const burstLimit = prefersReducedMotion ? 5 : 12;
+      const burst = Math.min(burstLimit, Math.max(prefersReducedMotion ? 3 : 7, Math.round(distance / 4)));
       lastPointerBurst = now;
       for (let index = 0; index < burst; index += 1) {
-        const angle = direction + Math.PI + random(-1.25, 1.25);
-        const speed = random(38, 100) * motionScale;
+        const angle = direction + Math.PI + random(-1.55, 1.55);
+        const speed = random(52, 145) * motionScale;
         stars.push({
-          x: event.clientX + random(-5, 5),
-          y: event.clientY + random(-5, 5),
+          x: event.clientX + random(-8, 8),
+          y: event.clientY + random(-8, 8),
           vx: Math.cos(angle) * speed,
           vy: Math.sin(angle) * speed,
-          size: random(2.4, 4.2),
+          size: random(2.8, 4.8),
           phase: random(0, Math.PI * 2),
           twinkle: random(1.2, 2.4),
-          life: random(.8, 1.45),
-          maxLife: 1.45,
+          life: random(1, 1.7),
+          maxLife: 1.7,
         });
       }
 
-      if (stars.length > 420) stars.splice(0, stars.length - 420);
+      if (stars.length > 560) stars.splice(0, stars.length - 560);
     };
 
     const drawStar = (star: Star, alpha: number) => {
